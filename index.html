@@ -115,83 +115,35 @@
 
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
   html, body { min-height: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 13px;
-    line-height: 1.4;
-    transition: background .2s ease, color .2s ease;
-    -webkit-font-smoothing: antialiased;
-  }
-  .app {
-    max-width: 1020px;
-    margin: 0 auto;
-    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
-  }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 13px; line-height: 1.4; transition: background .2s ease, color .2s ease; -webkit-font-smoothing: antialiased; }
+  .app { max-width: 1020px; margin: 0 auto; padding: 14px 14px calc(28px + env(safe-area-inset-bottom)); }
 
-  button {
-    font-family: inherit;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-2);
-    border-radius: 12px;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    touch-action: manipulation;
-    transition: background .15s ease, border-color .15s ease, transform .1s ease, box-shadow .15s ease;
-  }
+  button { font-family: inherit; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; touch-action: manipulation; transition: background .15s ease, border-color .15s ease, transform .1s ease, box-shadow .15s ease; }
   button:hover { background: var(--surface-3); }
   button:active { transform: scale(.97); }
   button.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); box-shadow: 0 4px 12px rgba(59, 110, 246, .25); }
   button.primary:hover { background: var(--primary-hover); }
   button.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
-  button.danger:hover { filter: brightness(.97); }
   button.soft { background: var(--surface-2); border-color: var(--border); color: var(--text-2); }
   button.soft:hover { background: var(--surface-3); }
   button.mini { padding: 5px 10px; font-size: 10.5px; border-radius: 999px; }
   .icon { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-  /* ===== Header ===== */
   .app-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
   .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .brand-icon {
-    width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
-    background: linear-gradient(135deg, var(--primary), #7C5CFF);
-    display: grid; place-items: center; color: #fff;
-    box-shadow: 0 6px 16px rgba(59, 110, 246, .35);
-  }
+  .brand-icon { width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0; background: linear-gradient(135deg, var(--primary), #7C5CFF); display: grid; place-items: center; color: #fff; box-shadow: 0 6px 16px rgba(59, 110, 246, .35); }
   .brand-icon svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
   .brand-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
   .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .icon-btn {
-    width: 36px; height: 36px; padding: 0; border-radius: 12px;
-    background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
-    box-shadow: var(--shadow-sm);
-  }
-  .icon-btn:hover { background: var(--surface-2); }
+  .icon-btn { width: 36px; height: 36px; padding: 0; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); box-shadow: var(--shadow-sm); }
   .icon-sun { display: none; }
   body.dark .icon-sun { display: block; }
   body.dark .icon-moon { display: none; }
   .auth-btn { padding: 8px 13px; border-radius: 999px; font-size: 11.5px; white-space: nowrap; }
   .auth-btn.logged-in { background: var(--surface); border-color: var(--border); color: var(--text-2); box-shadow: var(--shadow-sm); }
 
-  /* ===== Sync strip ===== */
-  .sync-strip {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 999px; padding: 6px 12px;
-    font-size: 11.5px; color: var(--muted);
-    margin-bottom: 12px; box-shadow: var(--shadow-sm);
-    overflow: hidden;
-  }
+  .sync-strip { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; box-shadow: var(--shadow-sm); overflow: hidden; }
   .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--dot-local); }
   .status-dot.ok { background: var(--dot-ok); box-shadow: 0 0 0 3px rgba(16, 185, 129, .18); }
   .status-dot.pending { background: var(--dot-pending); box-shadow: 0 0 0 3px rgba(245, 158, 11, .18); }
@@ -199,30 +151,11 @@
   .sync-strip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sync-strip.clickable { cursor: pointer; }
 
-  /* ===== Tabs ===== */
-  .segmented {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-    padding: 4px; background: var(--surface-3);
-    border: 1px solid var(--border); border-radius: 16px;
-    margin-bottom: 14px;
-  }
-  .segmented button {
-    border: none; background: transparent; border-radius: 12px;
-    padding: 9px 10px; font-size: 12.5px; font-weight: 700;
-    color: var(--muted); box-shadow: none;
-  }
-  .segmented button.active {
-    background: var(--primary); color: #fff;
-    box-shadow: 0 4px 12px rgba(59, 110, 246, .25);
-  }
+  .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--surface-3); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 14px; }
+  .segmented button { border: none; background: transparent; border-radius: 12px; padding: 9px 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); box-shadow: none; }
+  .segmented button.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(59, 110, 246, .25); }
 
-  /* ===== Cards ===== */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    box-shadow: var(--shadow-sm);
-  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-sm); }
   .calendar-card { padding: 14px; }
   .cal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
   .month-nav { display: flex; align-items: center; gap: 5px; }
@@ -230,47 +163,27 @@
   .cal-actions { display: flex; gap: 6px; flex-wrap: wrap; }
   .cal-actions button { padding: 7px 11px; font-size: 11.5px; border-radius: 12px; }
 
-  /* ===== Search ===== */
   .search-bar { display: flex; gap: 6px; margin: 10px 0 12px; }
   .search-input-wrap { position: relative; flex: 1; min-width: 140px; }
   .search-input-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted); pointer-events: none; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .search-input-wrap input {
-    width: 100%; padding: 9px 12px 9px 35px; border-radius: 12px;
-    border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text);
-    font-size: 12.5px; margin: 0;
-  }
+  .search-input-wrap input { width: 100%; padding: 9px 12px 9px 35px; border-radius: 12px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); font-size: 12.5px; margin: 0; }
   .search-input-wrap input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 110, 246, .16); }
   .search-bar > button { padding: 8px 12px; border-radius: 12px; }
 
   .search-results { margin-bottom: 12px; max-height: 380px; overflow-y: auto; }
   .sr-summary { font-size: 11px; color: var(--muted); margin-bottom: 6px; padding: 2px; }
-  .sr-item {
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 12px; padding: 9px 11px; margin-bottom: 5px;
-    cursor: pointer; display: flex; align-items: center; gap: 8px;
-    font-size: 12px; opacity: 0; transform: translateY(-6px);
-    animation: srIn .32s cubic-bezier(.22, 1, .36, 1) forwards;
-    transition: border-color .15s, transform .15s, box-shadow .15s;
-  }
+  .sr-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; margin-bottom: 5px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 12px; opacity: 0; transform: translateY(-6px); animation: srIn .32s cubic-bezier(.22, 1, .36, 1) forwards; transition: border-color .15s, transform .15s, box-shadow .15s; }
   @keyframes srIn { to { opacity: 1; transform: translateY(0); } }
   .sr-item:hover { border-color: var(--primary); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59, 110, 246, .12); }
   .sr-date { font-weight: 700; color: var(--text); white-space: nowrap; }
   .sr-dow { font-size: 10px; color: var(--muted); margin-left: 3px; font-weight: 500; }
-  .sr-no { color: var(--primary); font-weight: 700; white-space: nowrap; }
-  .sr-cust { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sr-no { color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sr-sum { margin-left: auto; font-weight: 800; color: var(--success-text); white-space: nowrap; }
   .sr-item mark { background: var(--mark-bg); color: var(--mark-text); padding: 0 3px; border-radius: 4px; }
 
-  /* ===== Calendar grid ===== */
   .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .dow { text-align: center; font-size: 10px; font-weight: 700; color: var(--muted); padding: 4px 0 2px; text-transform: uppercase; letter-spacing: .02em; user-select: none; }
-  .day {
-    background: var(--day-bg); border: 1px solid var(--day-border);
-    border-radius: 14px; min-height: 80px; padding: 6px 7px;
-    display: flex; flex-direction: column; cursor: pointer;
-    transition: transform .12s ease, box-shadow .15s ease, border-color .15s ease;
-    overflow: hidden; user-select: none; touch-action: manipulation; position: relative;
-  }
+  .day { background: var(--day-bg); border: 1px solid var(--day-border); border-radius: 14px; min-height: 80px; padding: 6px 7px; display: flex; flex-direction: column; cursor: pointer; transition: transform .12s ease, box-shadow .15s ease, border-color .15s ease; overflow: hidden; user-select: none; touch-action: manipulation; position: relative; }
   .day:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(59, 110, 246, .16); }
   .day:active { transform: scale(.96); }
   .day.empty { background: transparent; border: none; cursor: default; box-shadow: none; }
@@ -292,19 +205,8 @@
   .ld-filled { background: var(--filled-bg); border-color: var(--filled-border); }
   .ld-best { background: var(--surface); border-color: var(--best-border); box-shadow: 0 0 0 2px var(--best-ring); }
 
-  /* ===== Statistics ===== */
-  .stats-hero {
-    padding: 16px;
-    background: linear-gradient(135deg, #3B6EF6, #7C5CFF);
-    color: #fff; border: none;
-    box-shadow: 0 14px 34px rgba(59, 110, 246, .3);
-    position: relative; overflow: hidden;
-  }
-  .stats-hero::after {
-    content: ""; position: absolute; right: -40px; top: -50px;
-    width: 160px; height: 160px; border-radius: 50%;
-    background: rgba(255, 255, 255, .12);
-  }
+  .stats-hero { padding: 16px; background: linear-gradient(135deg, #3B6EF6, #7C5CFF); color: #fff; border: none; box-shadow: 0 14px 34px rgba(59, 110, 246, .3); position: relative; overflow: hidden; }
+  .stats-hero::after { content: ""; position: absolute; right: -40px; top: -50px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
   .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; position: relative; z-index: 1; }
   .hero-k { font-size: 11px; opacity: .85; font-weight: 600; }
   .hero-v { font-size: 28px; font-weight: 800; letter-spacing: -.03em; margin: 3px 0 2px; line-height: 1.1; }
@@ -351,23 +253,9 @@
   .chart-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 22px 0; text-align: center; }
   .chart-empty svg { width: 26px; height: 26px; stroke: var(--muted-2); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
 
-  /* ===== Modals ===== */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: var(--backdrop);
-    display: flex; align-items: center; justify-content: center;
-    padding: 14px; z-index: 100;
-    opacity: 0; visibility: hidden;
-    transition: opacity .3s ease, visibility .3s ease;
-    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: var(--backdrop); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 100; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
   .modal-backdrop.open { opacity: 1; visibility: visible; }
-  .modal {
-    background: var(--modal-bg); border-radius: 24px; padding: 20px;
-    width: 100%; max-width: 500px; box-shadow: var(--shadow-lg);
-    max-height: 92vh; overflow-y: auto; color: var(--text);
-    transform: translateY(50px); opacity: 0;
-    transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
-  }
+  .modal { background: var(--modal-bg); border-radius: 24px; padding: 20px; width: 100%; max-width: 500px; box-shadow: var(--shadow-lg); max-height: 92vh; overflow-y: auto; color: var(--text); transform: translateY(50px); opacity: 0; transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
   .modal-backdrop.open .modal { transform: translateY(0); opacity: 1; }
   .modal-backdrop.closing { opacity: 0; visibility: visible; transition: opacity .264s ease, visibility .264s ease; }
   .modal-backdrop.closing .modal { transform: translateY(36px); opacity: 0; transition: transform .264s cubic-bezier(.4, 0, 1, 1), opacity .24s ease; }
@@ -378,18 +266,8 @@
   .modal-close:hover { background: var(--surface-3); color: var(--text); }
 
   .field-label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin: 0 0 4px 2px; }
-  input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea, select {
-    width: 100%; padding: 10px 12px;
-    border: 1px solid var(--input-border);
-    background: var(--input-bg); color: var(--text);
-    border-radius: 12px; font-size: 13px; margin-bottom: 12px;
-    font-family: inherit;
-    transition: border-color .15s, box-shadow .15s;
-  }
-  input:focus, textarea:focus, select:focus {
-    outline: none; border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(59, 110, 246, .16);
-  }
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); border-radius: 12px; font-size: 13px; margin-bottom: 12px; font-family: inherit; transition: border-color .15s, box-shadow .15s; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 110, 246, .16); }
   textarea { resize: vertical; min-height: 64px; }
   select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
 
@@ -413,7 +291,7 @@
   .seg-control span { display: block; text-align: center; padding: 8px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--muted); transition: .15s; }
   .seg-control input:checked + span { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
 
-  .orders-head, .order-item { display: grid; grid-template-columns: 1fr 92px 108px 30px; gap: 6px; align-items: center; }
+  .orders-head, .order-item { display: grid; grid-template-columns: 1fr 130px 30px; gap: 6px; align-items: center; }
   .orders-head { font-size: 10px; font-weight: 600; color: var(--muted); padding: 0 4px 4px; }
   .order-item { margin-bottom: 6px; }
   .order-item input { margin: 0; padding: 7px 8px; font-size: 11.5px; border-radius: 9px; }
@@ -449,21 +327,10 @@
   .auth-error { color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-border); border-radius: 10px; padding: 7px 10px; font-size: 11.5px; margin-bottom: 10px; }
   .auth-error:empty { display: none; }
 
-  .radio-row { display: flex; gap: 10px; margin-bottom: 10px; }
-
-  .toast {
-    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 12px);
-    background: #0F172A; color: #fff;
-    padding: 10px 16px; border-radius: 999px;
-    font-size: 12px; font-weight: 600; text-align: center;
-    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
-    z-index: 300; box-shadow: var(--shadow-md); max-width: 90vw;
-  }
+  .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 300; box-shadow: var(--shadow-md); max-width: 90vw; }
   body.dark .toast { background: #F1F5F9; color: #0F172A; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* ===== Mobile ===== */
   @media (max-width: 560px) {
     .app { padding: 12px 10px calc(24px + env(safe-area-inset-bottom)); }
     .brand h1 { font-size: 16px; }
@@ -481,19 +348,14 @@
     .day .sum small { font-size: 7.5px; }
     .dow { font-size: 9px; }
     .modal-backdrop { align-items: flex-end; padding: 0; }
-    .modal {
-      max-width: 100%; border-radius: 26px 26px 0 0;
-      max-height: 94vh; padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
-      transform: translateY(100%);
-    }
+    .modal { max-width: 100%; border-radius: 26px 26px 0 0; max-height: 94vh; padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); transform: translateY(100%); }
     .modal-backdrop.open .modal { transform: translateY(0); }
     .modal-backdrop.closing .modal { transform: translateY(100%); }
     .sheet-handle { display: block; }
-    .orders-head, .order-item { grid-template-columns: 1fr 76px 88px 28px; gap: 4px; }
+    .orders-head, .order-item { grid-template-columns: 1fr 92px 28px; gap: 4px; }
     .order-item input { font-size: 10.5px; padding: 6px; }
     .ord-del { width: 28px; height: 28px; }
     .hero-v { font-size: 25px; }
-    .sr-cust { max-width: 100px; }
     .template-row { flex-wrap: wrap; }
     .template-row select { min-width: 100%; }
     .template-row button { flex: 1; }
@@ -569,7 +431,7 @@
         <div class="search-bar">
           <div class="search-input-wrap">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="orderSearch" type="text" placeholder="Поиск по номеру заказа или заказчику">
+            <input id="orderSearch" type="text" placeholder="Поиск по номеру заказа">
           </div>
           <button id="searchBtn" class="primary">Найти</button>
           <button id="clearSearch" class="soft">Сброс</button>
@@ -654,8 +516,8 @@
     </button>
 
     <div id="parserBox" class="parser-box" style="display:none">
-      <label class="field-label" for="parserInput">Одна строка — один заказ: «Заказчик Номер Сумма». Номер начинается с № или 1–2 букв + цифры (AB45, АБ-45, №123)</label>
-      <textarea id="parserInput" placeholder="ООО Ромашка №123 5000&#10;ООО Вектор AB45 3200"></textarea>
+      <label class="field-label" for="parserInput">Одна строка — один заказ: «Номер Сумма». Номер начинается с № или 1–2 букв + цифры (AB45, АБ-45, №123)</label>
+      <textarea id="parserInput" placeholder="№123 5000&#10;AB45 3200"></textarea>
       <div class="row">
         <button id="parserClearBtn" type="button">Очистить</button>
         <button id="parserApplyBtn" type="button" class="primary">Добавить заказы</button>
@@ -672,7 +534,7 @@
       <label class="field-label" for="sumInput">Общая сумма за смену (до вычета налога), <span data-currency>₽</span></label>
       <input id="sumInput" type="number" min="0" inputmode="decimal" placeholder="0">
       <label class="field-label">Заказы</label>
-      <div class="orders-head"><div>Заказчик</div><div>№ заказа</div><div>Сумма</div><div></div></div>
+      <div class="orders-head"><div>№ заказа</div><div>Сумма</div><div></div></div>
       <div id="ordersList"></div>
       <div class="orders-total" id="ordersTotal"></div>
       <div class="modal-actions orders-add">
@@ -860,6 +722,18 @@ function loadState() {
       settings: { ...DEFAULT_SETTINGS, ...(raw.settings || {}) },
       templates: raw.templates || []
     };
+    // миграция: убираем customer у заказов, если вдруг остались
+    for (const k of Object.keys(state.days)) {
+      const e = state.days[k];
+      if (e && Array.isArray(e.orders)) {
+        e.orders = e.orders.map(o => ({ no: o.no || '', sum: Number(o.sum || 0) }));
+      }
+    }
+    for (const t of state.templates) {
+      if (t && Array.isArray(t.orders)) {
+        t.orders = t.orders.map(o => ({ no: o.no || '', sum: Number(o.sum || 0) }));
+      }
+    }
   }
 }
 
@@ -983,11 +857,8 @@ function findOrders(query) {
   for (const [day, entry] of Object.entries(state.days)) {
     for (const ord of (entry.orders || [])) {
       const no = String(ord.no || '').toLowerCase();
-      const cust = String(ord.customer || '').toLowerCase();
-      const inNo = no.includes(q);
-      const inCust = cust.includes(q);
-      if (inNo || inCust) {
-        results.push({ day, no: ord.no, customer: ord.customer, sum: ord.sum, inNo, inCust });
+      if (no.includes(q)) {
+        results.push({ day, no: ord.no, sum: ord.sum });
       }
     }
   }
@@ -1021,13 +892,14 @@ function renderSearchResults() {
     const dt = new Date(y, m - 1, d);
     const dateStr = dt.toLocaleDateString('ru-RU');
     const dowName = DOW[(dt.getDay() + 6) % 7];
+    const noRaw = String(r.no || '');
+    const noPrefix = /^[№#]/.test(noRaw) ? '' : '#';
     const item = document.createElement('div');
     item.className = 'sr-item';
     item.style.animationDelay = Math.min(i * 40, 360) + 'ms';
     item.innerHTML = `
       <span class="sr-date">${dateStr}<span class="sr-dow">${dowName}</span></span>
-      <span class="sr-no">#${r.inNo ? highlight(r.no, q) : escapeHtml(r.no || '')}</span>
-      ${r.customer ? `<span class="sr-cust">· ${r.inCust ? highlight(r.customer, q) : escapeHtml(r.customer)}</span>` : ''}
+      <span class="sr-no">${noPrefix}${highlight(noRaw, q)}</span>
       <span class="sr-sum">${fmtC(r.sum)}</span>
     `;
     item.onclick = () => { current = new Date(y, m - 1, 1); render(); openDayModal(y, m - 1, d); };
@@ -1294,10 +1166,7 @@ function drawDaysChart() {
     const entry = state.days[dayKey(y,m,dNum)];
     const gross = entry ? computeDay(entry).gross : 0;
     const dt = new Date(y, m, dNum);
-    bars.push({
-      x, y: padT, w: barW, h: plotH,
-      tip: `${dNum} ${dt.toLocaleString('ru-RU',{month:'short'})} · ${fmtC(v)} (до ${fmt(gross)})`
-    });
+    bars.push({ x, y: padT, w: barW, h: plotH, tip: `${dNum} ${dt.toLocaleString('ru-RU',{month:'short'})} · ${fmtC(v)} (до ${fmt(gross)})` });
   });
   canvas._bars = bars;
 
@@ -1423,13 +1292,12 @@ window.addEventListener('resize', () => {
 /* ====== ЗАКАЗЫ ====== */
 function makeOrderRow(order) {
   const row = document.createElement('div'); row.className = 'order-item';
-  const cust = document.createElement('input'); cust.type = 'text'; cust.className = 'ord-cust'; cust.placeholder = 'Заказчик'; cust.value = order.customer || '';
-  const no = document.createElement('input'); no.type = 'text'; no.className = 'ord-no'; no.placeholder = '№'; no.value = order.no || '';
+  const no = document.createElement('input'); no.type = 'text'; no.className = 'ord-no'; no.placeholder = '№ заказа'; no.value = order.no || '';
   const sum = document.createElement('input'); sum.type = 'number'; sum.className = 'ord-sum'; sum.min = '0'; sum.placeholder = state.settings.currency; sum.value = order.sum || '';
   const del = document.createElement('button'); del.type = 'button'; del.className = 'ord-del'; del.textContent = '×';
   sum.addEventListener('input', () => { manualGross = false; recalcGrossFromOrders(); updateCalc(); });
   del.onclick = () => { row.remove(); manualGross = false; recalcGrossFromOrders(); updateCalc(); updateOrdersTotal(); };
-  row.append(cust, no, sum, del);
+  row.append(no, sum, del);
   return row;
 }
 function renderOrders(orders) {
@@ -1448,16 +1316,15 @@ function addEmptyOrderRow() {
   const hint = box.querySelector('.hint');
   if (hint) hint.remove();
   const row = makeOrderRow({}); box.appendChild(row);
-  row.querySelector('.ord-cust').focus();
+  row.querySelector('.ord-no').focus();
   updateOrdersTotal();
 }
 function collectOrders() {
   const rows = [...document.querySelectorAll('#ordersList .order-item')];
   return rows.map(r => ({
-    customer: r.querySelector('.ord-cust').value.trim(),
     no: r.querySelector('.ord-no').value.trim(),
     sum: Number(r.querySelector('.ord-sum').value || 0)
-  })).filter(o => o.no || o.sum || o.customer);
+  })).filter(o => o.no || o.sum);
 }
 function recalcGrossFromOrders() {
   if (manualGross) return;
@@ -1594,7 +1461,7 @@ function renderTemplatesList() {
 function openTemplatesModal() { renderTemplatesList(); openModal('templatesBackdrop'); }
 function closeTemplatesModal() { closeModal('templatesBackdrop'); }
 
-/* ====== ПАРСЕР: ТОЛЬКО ЗАКАЗЫ ====== */
+/* ====== ПАРСЕР: ТОЛЬКО ЗАКАЗЫ (НОМЕР + СУММА) ====== */
 function parseNumberStr(raw) {
   let s = String(raw).replace(/[ \u00A0]/g, '');
   if (s.includes('.') && s.includes(',')) {
@@ -1616,10 +1483,8 @@ function parseNumberStr(raw) {
 function splitParserLines(text) {
   const out = [];
   text.split(/\r?\n|;/).forEach(raw => {
-    raw.split(/,(?=\s*[A-Za-zА-Яа-яЁё])/).forEach(part => {
-      const t = part.trim();
-      if (t) out.push(t);
-    });
+    const t = raw.trim();
+    if (t) out.push(t);
   });
   return out;
 }
@@ -1657,35 +1522,17 @@ function parseOrderLine(rawLine) {
 
   let orderNo = '';
   let last = before[before.length - 1];
-  let customerExtra = '';
 
   if (/^№/.test(last)) {
     orderNo = last;
-    before.pop();
-  } else if (last.includes('№')) {
-    const idx = last.indexOf('№');
-    customerExtra = last.slice(0, idx);
-    orderNo = last.slice(idx);
-    before.pop();
   } else if (/^[A-Za-zА-Яа-яЁё]{1,2}[-–]?\d[\w\-\/]*$/.test(last)) {
     orderNo = last;
-    before.pop();
   } else if (/^\d+$/.test(last) && before.length >= 2 && before[before.length - 2] === '№') {
     orderNo = '№' + last;
-    before.pop();
-    before.pop();
   }
 
-  if (customerExtra) before.push(customerExtra);
-
-  const customer = before.join(' ')
-    .replace(/(?:заказчик|клиент)\s*[:\-]?/gi, ' ')
-    .replace(/[.,;:]+$/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  if (!customer && !orderNo) return null;
-  return { customer, no: orderNo, sum };
+  if (!orderNo) return null;
+  return { no: orderNo, sum };
 }
 
 function parseDayText() {
@@ -1947,6 +1794,18 @@ async function fetchCloudState() {
       result.templates = row.payload?.templates || [];
     } else {
       result.days[row.day] = row.payload;
+    }
+  }
+  // миграция: убираем customer у заказов
+  for (const k of Object.keys(result.days)) {
+    const e = result.days[k];
+    if (e && Array.isArray(e.orders)) {
+      e.orders = e.orders.map(o => ({ no: o.no || '', sum: Number(o.sum || 0) }));
+    }
+  }
+  for (const t of result.templates) {
+    if (t && Array.isArray(t.orders)) {
+      t.orders = t.orders.map(o => ({ no: o.no || '', sum: Number(o.sum || 0) }));
     }
   }
   return result;
